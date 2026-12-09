@@ -1,6 +1,6 @@
 # Changelog
 
-## [minor]
+## [1.23.0] - 2026-12-10
 
 - feat(dashboard): add Scores tab listing charts with score > 0 grouped by chart constant for the scrape job version, sorted by score within each constant; each constant header shows its chart count, the lowest rank, FC/AP and FS/FDX held by every chart (as the same mark images as the music cards) and min/max/mean/median score, sections are collapsible (with collapse/expand all), and a level range filter narrows the list
 - feat(data): web admins can edit a song's JP and Intl release dates from the data page; within the same browser tab, saving an Intl date for a JP date prefills it for the next song with that JP date
