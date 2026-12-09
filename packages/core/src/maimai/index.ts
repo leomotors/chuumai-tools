@@ -5,3 +5,4 @@ export * from "./dxscore";
 export * from "./level";
 export * from "./rank";
 export * from "./rating";
+export * from "./scoreSummary";

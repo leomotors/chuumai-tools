@@ -16,6 +16,7 @@ export const appSwapAllowedPaths = [
   "/dashboard/rating/analysis",
   "/dashboard/rating/milestones",
   "/dashboard/history",
+  "/dashboard/scores",
   "/dashboard/jobs",
   "/dashboard/settings",
   "/dashboard/admin",

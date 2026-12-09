@@ -25,7 +25,7 @@
   swapTooltip="Switch to maimai"
   currentPath={page.url.pathname}
 >
-  {#snippet navigationLinks()}
+  {#snippet primaryLinks()}
     <NavDropdown
       label="Tools"
       links={[
@@ -40,7 +40,9 @@
     >
       Data
     </a>
+  {/snippet}
 
+  {#snippet navigationLinks()}
     <a
       href="/api/docs/index.html"
       class="text-sm font-medium text-gray-700 transition-colors hover:text-pink-600"

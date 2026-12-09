@@ -47,6 +47,9 @@ describe("getSwapUrl", () => {
     expect(getSwapUrl(baseUrl, "/dashboard/history")).toBe(
       "https://chuni.wonderhoy.me/dashboard/history",
     );
+    expect(getSwapUrl(baseUrl, "/dashboard/scores")).toBe(
+      "https://chuni.wonderhoy.me/dashboard/scores",
+    );
     expect(getSwapUrl(baseUrl, "/dashboard/jobs")).toBe(
       "https://chuni.wonderhoy.me/dashboard/jobs",
     );

@@ -1,7 +1,11 @@
 # Changelog
 
-## [patch]
+## [minor]
 
+- feat(dashboard): add Scores tab listing charts with score > 0 grouped by chart constant for the scrape job version, sorted by score within each constant; each constant header shows its chart count, the lowest rank, FC/AP and FS/FDX held by every chart (as the same mark images as the music cards) and min/max/mean/median score, sections are collapsible (with collapse/expand all), and a level range filter narrows the list
+- feat(data): web admins can edit a song's JP and Intl release dates from the data page; within the same browser tab, saving an Intl date for a JP date prefills it for the next song with that JP date
+- feat(navbar): on unfolded foldable phones (540px and wider) Tools and Data show inline in the navbar while the remaining links stay in the menu
+- fix(dashboard): charts without a known constant now use their level's estimated constant (e.g. 14+ as 14.6) instead of dropping the "+", so they are grouped, filtered and rated correctly
 - fix(security): manual rating CSV upload no longer builds a new date formatter for every cell and picks its time/rating columns from a sample of rows, so a large local-timezone upload cannot block the server
 - perf(settings): manual rating CSV preview is now parsed in the browser instead of uploading the file to the server; the insert step still re-validates every row and now rejects more than 20000 rows
 - fix(security): rating breakdown image upload now only accepts real PNG files, and the image is always served as a sandboxed, non-sniffable image/png, so a leaked API key can no longer plant a script that runs as the account owner

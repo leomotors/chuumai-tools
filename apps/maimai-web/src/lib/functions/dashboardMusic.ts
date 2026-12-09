@@ -4,7 +4,7 @@ import { alias } from "drizzle-orm/pg-core";
 import { db } from "$lib/db";
 import { getForRating } from "$lib/functions/forRating";
 
-import { calculateRating } from "@repo/core/maimai";
+import { calculateRating, constantFromLevel } from "@repo/core/maimai";
 import {
   forRatingTable,
   jobTable,
@@ -75,7 +75,7 @@ function buildChart(
 ): DashboardMaimaiChart {
   const constantValue = row.constant
     ? Number(row.constant)
-    : parseFloat(row.level);
+    : constantFromLevel(row.level);
   const comboMark = row.comboMark ?? "NONE";
 
   return {
@@ -351,7 +351,7 @@ export async function getDashboardPlayHistory(
     const constantValue = row.level
       ? row.constant
         ? Number(row.constant)
-        : parseFloat(row.level)
+        : constantFromLevel(row.level)
       : 0;
     const hasRating = row.level !== null;
 

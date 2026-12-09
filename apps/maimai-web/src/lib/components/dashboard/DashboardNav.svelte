@@ -4,6 +4,7 @@
     ClipboardList,
     Gauge,
     History,
+    Layers,
     Settings,
     ShieldCheck,
   } from "@lucide/svelte";
@@ -18,6 +19,7 @@
     { href: "/dashboard/activity", label: "Activity", icon: ChartLine },
     { href: "/dashboard/rating", label: "Rating", icon: Gauge },
     { href: "/dashboard/history", label: "History", icon: History },
+    { href: "/dashboard/scores", label: "Scores", icon: Layers },
     { href: "/dashboard/jobs", label: "Jobs", icon: ClipboardList },
     { href: "/dashboard/settings", label: "Settings", icon: Settings },
   ];

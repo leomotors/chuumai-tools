@@ -10,6 +10,9 @@
     chartLevelEditSchema,
     compareSortableValues,
     parseConstantInput,
+    parseDateInput,
+    releaseDateEditSchema,
+    ReleaseDateIntlAssist,
   } from "@repo/core/web";
   import type { StdChartDifficulty } from "@repo/types/maimai";
   import { Button } from "@repo/ui/atom/button";
@@ -18,6 +21,7 @@
   import * as Select from "@repo/ui/atom/select";
   import * as Table from "@repo/ui/atom/table";
   import { ChartLevelEditor } from "@repo/ui/molecule/ChartLevelEditor";
+  import { ReleaseDateEditor } from "@repo/ui/molecule/ReleaseDateEditor";
   import {
     ReleaseDateSortHeader,
     type ReleaseDateSortMode,
@@ -255,7 +259,58 @@
       constant: parsed.data.constant,
     };
   }
+
+  // Session-only (per tab) memory of JP → Intl release dates set by the
+  // admin, so the next song sharing a JP date gets its Intl date prefilled.
+  // Reads sessionStorage only in the browser; on the server it stays empty.
+  const releaseDateAssist = new ReleaseDateIntlAssist();
+
+  async function saveReleaseDate(
+    song: MusicDataViewSchema,
+    raw: { releaseDate: string; releaseDateIntl: string },
+  ) {
+    const parsed = releaseDateEditSchema.safeParse({
+      releaseDate: parseDateInput(raw.releaseDate),
+      releaseDateIntl: parseDateInput(raw.releaseDateIntl),
+    });
+
+    if (!parsed.success) {
+      throw new Error(parsed.error.issues[0]?.message ?? "Invalid input");
+    }
+
+    const response = await fetch("/api/musicData/releaseDate", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        musicTitle: song.title,
+        chartType: song.chartType,
+        releaseDate: parsed.data.releaseDate,
+        releaseDateIntl: parsed.data.releaseDateIntl,
+      }),
+    });
+
+    if (!response.ok) {
+      const body = await response.json().catch(() => null);
+      throw new Error(body?.message ?? `Failed to save (${response.status})`);
+    }
+
+    releaseDateAssist.remember(
+      parsed.data.releaseDate,
+      parsed.data.releaseDateIntl,
+    );
+    song.releaseDate = parsed.data.releaseDate ?? undefined;
+    song.releaseDateIntl = parsed.data.releaseDateIntl ?? undefined;
+  }
 </script>
+
+{#snippet releaseDateText(song: MusicDataViewSchema)}
+  <span class="block">{song.releaseDate || "-"}</span>
+  {#if song.releaseDateIntl !== song.releaseDate}
+    <span class="block text-sm text-gray-700">
+      {song.releaseDateIntl || "-"}
+    </span>
+  {/if}
+{/snippet}
 
 {#snippet diffCell(
   song: MusicDataViewSchema,
@@ -534,12 +589,18 @@
               {#each paginatedData as song (song.title + song.chartType)}
                 <Table.Row class="border-white/20 text-center">
                   <Table.Cell class="font-medium text-gray-900">
-                    {song.releaseDate || "-"}
-                    {#if song.releaseDateIntl !== song.releaseDate}
-                      <br />
-                      <span class="text-sm text-gray-700">
-                        {song.releaseDateIntl || "-"}
-                      </span>
+                    {#if isAdmin}
+                      <ReleaseDateEditor
+                        releaseDate={song.releaseDate}
+                        releaseDateIntl={song.releaseDateIntl}
+                        title={`${song.title} (${song.chartType.toUpperCase()})`}
+                        suggestIntl={(jp) => releaseDateAssist.suggest(jp)}
+                        onsave={(raw) => saveReleaseDate(song, raw)}
+                      >
+                        {@render releaseDateText(song)}
+                      </ReleaseDateEditor>
+                    {:else}
+                      {@render releaseDateText(song)}
                     {/if}
                   </Table.Cell>
                   <Table.Cell>

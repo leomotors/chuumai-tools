@@ -77,6 +77,11 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+/* Unfolded foldable phones (~540px+), between regular phones and sm.
+   A custom variant rather than a theme breakpoint so .container keeps its
+   standard steps. */
+@custom-variant fold (@media (width >= 33.75rem));
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

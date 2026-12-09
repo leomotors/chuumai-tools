@@ -1,5 +1,11 @@
 # Changelog
 
+## [minor]
+
+- feat(dashboard): add Scores tab listing charts with score > 0 grouped by chart constant for the scrape job version, sorted by score within each constant; each constant header shows its chart count, the lowest clear mark, rank, FC/AJ/AJC lamp and full chain held by every chart (as the same mark images as the music cards) and min/max/mean/median score, sections are collapsible (with collapse/expand all), and a level range filter narrows the list
+- feat(data): web admins can edit a song's JP and Intl release dates from the data page; within the same browser tab, saving an Intl date for a JP date prefills it for the next song with that JP date
+- feat(navbar): on unfolded foldable phones (540px and wider) Tools and Data show inline in the navbar while the remaining links stay in the menu
+
 ## [3.32.0] - 2026-10-31
 
 - feat(rating): Composition tab ALL mode now also shows the top (or bottom) 30 AVG and range under the top 50 values

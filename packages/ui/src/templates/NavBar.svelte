@@ -13,6 +13,12 @@
 
   type Props = {
     title: string;
+    /**
+     * Links shown inline from the `fold` breakpoint up (unfolded foldable
+     * phones, 540px); below it they move into the menu.
+     */
+    primaryLinks?: Snippet;
+    /** Links shown inline from `md` up; below `md` they live in the menu. */
     navigationLinks: Snippet;
     user?:
       | {
@@ -31,6 +37,7 @@
 
   let {
     title,
+    primaryLinks,
     navigationLinks,
     user,
     signIn,
@@ -88,6 +95,16 @@
       {/if}
     </div>
 
+    <!-- Inline navigation: primary links from fold, the rest from md. -->
+    <div class="hidden items-center gap-4 fold:flex">
+      {#if primaryLinks}
+        {@render primaryLinks()}
+      {/if}
+      <div class="hidden items-center gap-4 md:flex">
+        {@render navigationLinks()}
+      </div>
+    </div>
+
     <!-- Mobile menu; visibility is CSS-only so the server-rendered markup is
          viewport-independent and does not flash on hydration. -->
     <Popover.Root bind:open={mobileOpen}>
@@ -102,6 +119,11 @@
         class="w-64 rounded-xl border border-gray-200/50 bg-white/70 p-3 shadow-lg backdrop-blur-md"
       >
         <div class="flex flex-col gap-2">
+          {#if primaryLinks}
+            <div class="flex flex-col gap-1 fold:hidden [&>a]:block [&>a]:py-1">
+              {@render primaryLinks()}
+            </div>
+          {/if}
           <div class="flex flex-col gap-1 [&>a]:block [&>a]:py-1">
             {@render navigationLinks()}
           </div>
@@ -160,11 +182,6 @@
         </div>
       </Popover.Content>
     </Popover.Root>
-
-    <!-- Desktop navigation -->
-    <div class="hidden items-center gap-4 md:flex">
-      {@render navigationLinks()}
-    </div>
 
     {#if user}
       <Popover.Root bind:open={userOpen}>

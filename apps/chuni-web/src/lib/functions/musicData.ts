@@ -3,7 +3,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { db } from "$lib/db";
 
 import { SimpleCache } from "@repo/core";
-import { chartLevelEditSchema } from "@repo/core/web";
+import { chartLevelEditSchema, releaseDateEditSchema } from "@repo/core/web";
 import { musicDataTable, musicLevelTable } from "@repo/database/chuni";
 import { stdChartDifficultyValues } from "@repo/types/chuni";
 import { z } from "@repo/types/zod";
@@ -199,4 +199,32 @@ export async function getMusicLevelHistory(
     ...item,
     constant: item.constant ? Number(item.constant) : null,
   }));
+}
+
+export const updateReleaseDateRequestSchema = releaseDateEditSchema.extend({
+  musicId: z.number().int(),
+});
+
+export type UpdateReleaseDateRequest = z.infer<
+  typeof updateReleaseDateRequestSchema
+>;
+
+/**
+ * Set a song's JP and Intl release dates (null clears). Used by web admins
+ * from the data page. Returns false when the song does not exist.
+ */
+export async function updateReleaseDate({
+  musicId,
+  releaseDate,
+  releaseDateIntl,
+}: UpdateReleaseDateRequest): Promise<boolean> {
+  const updated = await db
+    .update(musicDataTable)
+    .set({ releaseDate, releaseDateIntl })
+    .where(eq(musicDataTable.id, musicId))
+    .returning({ id: musicDataTable.id });
+
+  clearMusicDataCache();
+
+  return updated.length > 0;
 }

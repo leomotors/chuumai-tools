@@ -3,7 +3,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { db } from "$lib/db";
 
 import { SimpleCache } from "@repo/core";
-import { chartLevelEditSchema } from "@repo/core/web";
+import { chartLevelEditSchema, releaseDateEditSchema } from "@repo/core/web";
 import {
   musicDataTable,
   musicLevelTable,
@@ -227,4 +227,41 @@ export async function getMusicLevelHistory(
     ...item,
     constant: item.constant ? Number(item.constant) : null,
   }));
+}
+
+export const updateReleaseDateRequestSchema = releaseDateEditSchema.extend({
+  musicTitle: z.string().min(1),
+  chartType: z.enum(chartTypeValues),
+});
+
+export type UpdateReleaseDateRequest = z.infer<
+  typeof updateReleaseDateRequestSchema
+>;
+
+/**
+ * Set a chart type's JP and Intl release dates (null clears). Used by web
+ * admins from the data page. Returns false when there is no music_version
+ * row for the title & chart type (its released version is unknown, so a row
+ * cannot be created here).
+ */
+export async function updateReleaseDate({
+  musicTitle,
+  chartType,
+  releaseDate,
+  releaseDateIntl,
+}: UpdateReleaseDateRequest): Promise<boolean> {
+  const updated = await db
+    .update(musicVersionTable)
+    .set({ releaseDate, releaseDateIntl })
+    .where(
+      and(
+        eq(musicVersionTable.title, musicTitle),
+        eq(musicVersionTable.chartType, chartType),
+      ),
+    )
+    .returning({ title: musicVersionTable.title });
+
+  clearMusicDataCache();
+
+  return updated.length > 0;
 }
