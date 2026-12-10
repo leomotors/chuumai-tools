@@ -75,7 +75,9 @@
     loading = true;
     error = "";
     try {
-      const response = await fetch(`/api/musicData?version=${selectedVersion}`);
+      const response = await fetch(
+        `/api/musicData?version=${encodeURIComponent(selectedVersion)}`,
+      );
       if (!response.ok) {
         throw new Error(`Failed to fetch data: ${response.statusText}`);
       }

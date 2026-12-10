@@ -1,5 +1,9 @@
 # Changelog
 
+## [patch]
+
+- fix(data): music data page loads again for versions whose name contains `+` (e.g. Mate+), which was sent unencoded and read as a space
+
 ## [3.33.0] - 2026-12-10
 
 - feat(dashboard): add Scores tab listing charts with score > 0 grouped by chart constant for the scrape job version, sorted by score within each constant; each constant header shows its chart count, the lowest clear mark, rank, FC/AJ/AJC lamp and full chain held by every chart (as the same mark images as the music cards) and min/max/mean/median score, sections are collapsible (with collapse/expand all), and a level range filter narrows the list
