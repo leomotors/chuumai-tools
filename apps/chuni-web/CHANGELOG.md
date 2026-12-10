@@ -1,6 +1,6 @@
 # Changelog
 
-## [minor]
+## [3.34.0] - 2026-12-10
 
 - fix(security): API keys are now stored as SHA-256 hashes instead of plaintext, so a database leak no longer exposes usable keys; existing keys keep working, but the settings page now shows a key only once, right after it is generated (requires the new migration)
 - fix(data): music data page loads again for versions whose name contains `+` (e.g. Mate+), which was sent unencoded and read as a space
