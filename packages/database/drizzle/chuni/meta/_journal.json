@@ -120,6 +120,13 @@
       "when": 1789233922755,
       "tag": "0016_backfill_record_user_id",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796898544180,
+      "tag": "0017_hash_api_keys",
+      "breakpoints": true
     }
   ]
 }

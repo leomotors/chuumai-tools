@@ -26,7 +26,8 @@ export const jobTable = pgTable("job", {
 
 export const apiKey = pgTable("api_key", {
   userId: text("user_id").primaryKey(),
-  apiKey: text("api_key").notNull(),
+  // SHA-256 hex of the key; the plaintext is only shown once, when generated.
+  apiKeyHash: text("api_key").notNull(),
 
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()

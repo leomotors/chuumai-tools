@@ -4,7 +4,7 @@ import { nanoid } from "nanoid";
 
 import { db } from "$lib/db";
 
-import { validateManualRatingUploadRecords } from "@repo/core/web";
+import { hashApiKey, validateManualRatingUploadRecords } from "@repo/core/web";
 import { apiKey, manualRatingTable } from "@repo/database/maimai";
 
 import type { Actions, PageServerLoad } from "./$types";
@@ -13,12 +13,12 @@ export const load: PageServerLoad = async ({ parent }) => {
   const { user } = await parent();
 
   const [apiKeyResult] = await db
-    .select({ apiKey: apiKey.apiKey, createdAt: apiKey.createdAt })
+    .select({ createdAt: apiKey.createdAt })
     .from(apiKey)
     .where(eq(apiKey.userId, user.id));
 
   return {
-    apiKey: apiKeyResult?.apiKey ?? null,
+    hasApiKey: Boolean(apiKeyResult),
     apiKeyCreatedAt: apiKeyResult?.createdAt ?? null,
   };
 };
@@ -32,17 +32,18 @@ export const actions: Actions = {
     }
 
     const newApiKey = nanoid(32);
+    const newApiKeyHash = await hashApiKey(newApiKey);
 
     await db
       .insert(apiKey)
       .values({
         userId: session.user.id,
-        apiKey: newApiKey,
+        apiKeyHash: newApiKeyHash,
       })
       .onConflictDoUpdate({
         target: apiKey.userId,
         set: {
-          apiKey: newApiKey,
+          apiKeyHash: newApiKeyHash,
           createdAt: sql`now()`,
         },
       });

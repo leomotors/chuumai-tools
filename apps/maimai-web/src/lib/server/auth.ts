@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 
 import { db } from "$lib/db";
 
+import { hashApiKey } from "@repo/core/web";
 import { apiKey } from "@repo/database/maimai";
 
 /**
@@ -13,7 +14,7 @@ export async function getUserIdFromApiKey(key: string): Promise<string> {
   const result = await db
     .select({ userId: apiKey.userId })
     .from(apiKey)
-    .where(eq(apiKey.apiKey, key))
+    .where(eq(apiKey.apiKeyHash, await hashApiKey(key)))
     .limit(1);
 
   if (result.length === 0) {

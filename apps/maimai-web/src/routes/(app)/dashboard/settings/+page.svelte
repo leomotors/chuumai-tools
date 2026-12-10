@@ -10,12 +10,16 @@
   let { data, form } = $props();
 
   let isGenerating = $state(false);
-  const hasApiKey = $derived(data.apiKey);
+  const hasApiKey = $derived(data.hasApiKey);
+  const newApiKey = $derived(
+    form && "apiKey" in form ? (form.apiKey ?? null) : null,
+  );
 </script>
 
 <div class="space-y-4">
   <ApiKeySection
-    apiKey={data.apiKey}
+    apiKey={newApiKey}
+    {hasApiKey}
     apiKeyCreatedAt={data.apiKeyCreatedAt}
     formSuccess={undefined}
   >

@@ -3,7 +3,9 @@
   import type { Snippet } from "svelte";
 
   interface Props {
+    // Plaintext, only available in the response that generated it.
     apiKey: string | null;
+    hasApiKey: boolean;
     apiKeyCreatedAt: Date | null;
     formApiKey?: string | null;
     formSuccess?: boolean;
@@ -13,6 +15,7 @@
 
   let {
     apiKey,
+    hasApiKey,
     apiKeyCreatedAt,
     formApiKey,
     formSuccess,
@@ -41,6 +44,9 @@
   </div>
 
   {#if currentApiKey}
+    <p class="mb-2 text-xs text-amber-700">
+      Copy this key now. It will not be shown again.
+    </p>
     <div class="flex items-center gap-2">
       <div
         class="flex flex-1 items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2"
@@ -73,6 +79,28 @@
             onGenerate?.();
           }}
           class="flex items-center gap-2 rounded-lg bg-orange-500 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-600 disabled:opacity-50"
+        >
+          <RefreshCw class="size-3.5" />
+          Regenerate
+        </button>
+      {/if}
+    </div>
+  {:else if hasApiKey}
+    <div class="flex items-center justify-between gap-3">
+      <p class="text-sm text-gray-600">
+        Your API key is only shown once, when generated. Regenerate it if you
+        lost it.
+      </p>
+      {#if generateForm}
+        {@render generateForm()}
+      {:else}
+        <button
+          type="button"
+          onclick={() => {
+            showApiKey = true;
+            onGenerate?.();
+          }}
+          class="flex shrink-0 items-center gap-2 rounded-lg bg-orange-500 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-600"
         >
           <RefreshCw class="size-3.5" />
           Regenerate
