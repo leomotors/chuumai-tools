@@ -7,6 +7,16 @@ import { updateReleaseDateData } from "./steps/release-date.js";
 
 const command = process.argv[2];
 
+function validateVersion(version: string) {
+  const EXPECTED_VERSIONS = ["VRS", "XVRS", "XVRSX", "Mate", "Mate+"];
+  if (!EXPECTED_VERSIONS.includes(version)) {
+    console.log(
+      `Invalid version. Expected one of: ${EXPECTED_VERSIONS.join(", ")}. Are you seeding correct game?`,
+    );
+    process.exit(1);
+  }
+}
+
 if (command === "music") {
   if (!process.argv[3]) {
     console.log("Please provide a version");
@@ -14,6 +24,7 @@ if (command === "music") {
   }
 
   const version = process.argv[3];
+  validateVersion(version);
   await downloadMusicData(version);
   console.log("\n✅ Download Music Data + Seed Level Completed\n");
 } else if (command === "constant-zerataku") {
@@ -23,6 +34,7 @@ if (command === "music") {
   }
 
   const version = process.argv[3];
+  validateVersion(version);
   await updateMusicConstantZerataku(version);
   console.log(
     "\n✅ Update Music Constant from arcade-songs.zetaraku.dev Completed\n",
@@ -34,6 +46,7 @@ if (command === "music") {
   }
 
   const version = process.argv[3];
+  validateVersion(version);
   const filePath = process.argv[4];
   if (!filePath) {
     console.log("Please provide a file path");
@@ -49,6 +62,7 @@ if (command === "music") {
   }
 
   const version = process.argv[3];
+  validateVersion(version);
   await updateMusicConstantBeer(version);
   console.log(
     "\n✅ Update Music Constant from chuni-penguin.beerpsi.cc Completed\n",
